@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://61uku7ib0ah2"]
+
+[ext_resource type="Texture2D" uid="uid://cf8rwlafwrlrl" path="res://icon.svg" id="1_uhmfb"]
+[ext_resource type="Script" uid="uid://cjdhqr8xphv6i" path="res://cpu_particles_2d.gd" id="2_o6i74"]
+
+[node name="CPUParticles2D" type="CPUParticles2D"]
+amount = 20
+texture = ExtResource("1_uhmfb")
+speed_scale = 0.5
+explosiveness = 1.0
+spread = 180.0
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+script = ExtResource("2_o6i74")

@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6uw5ij74uekh"]
+
+[ext_resource type="Script" uid="uid://gyhakgmk2lv7" path="res://touchFlag.gd" id="1_ts0t5"]
+[ext_resource type="Texture2D" uid="uid://cf8rwlafwrlrl" path="res://icon.svg" id="2_e1dx2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ys1vm"]
+radius = 39.0
+height = 302.0
+
+[node name="Area2D" type="Area2D"]
+visible = false
+script = ExtResource("1_ts0t5")
+
+[node name="Icon" type="Sprite2D" parent="."]
+scale = Vector2(1, 2.38281)
+texture = ExtResource("2_e1dx2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_ys1vm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

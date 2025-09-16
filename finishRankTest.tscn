@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://60beu2mwdslt"]
+
+[ext_resource type="Script" uid="uid://b6vl5rc7jflre" path="res://label.gd" id="1_kunwo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kunwo"]
+font_size = 60
+
+[node name="Label" type="Label"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = " "
+label_settings = SubResource("LabelSettings_kunwo")
+script = ExtResource("1_kunwo")

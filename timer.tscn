@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://dtvkl26mc4cwc"]
+
+[ext_resource type="Script" uid="uid://b1614br7kir65" path="res://timer.gd" id="1_qdhxh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qdhxh"]
+font_size = 32
+
+[node name="Label" type="Label"]
+offset_left = 110.0
+offset_top = 50.0
+offset_right = 150.0
+offset_bottom = 73.0
+text = "0"
+label_settings = SubResource("LabelSettings_qdhxh")
+script = ExtResource("1_qdhxh")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
