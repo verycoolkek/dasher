@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://6bd1um2w6mvo"]
+[gd_scene load_steps=7 format=3 uid="uid://6bd1um2w6mvo"]
 
 [ext_resource type="Script" uid="uid://c6efsqbcstcht" path="res://resetBrick.gd" id="1_83fc3"]
 [ext_resource type="Texture2D" uid="uid://cf5hi1hg57dld" path="res://ASSESSMENTTILESHEETPISKELSAVE2.png" id="2_83fc3"]
+[ext_resource type="AudioStream" uid="uid://cj6j7ssmo6gdf" path="res://sfx_deathBetter.mp3" id="3_g6mfd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g6mfd"]
 texture = ExtResource("2_83fc3")
@@ -2985,15 +2986,19 @@ size = Vector2(48, 92)
 [node name="Area2D" type="Area2D"]
 script = ExtResource("1_83fc3")
 
-[node name="TileMap" type="TileMap" parent="."]
+[node name="TileMap" type="TileMapLayer" parent="."]
+use_parent_material = true
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 0, 0, 0)
 tile_set = SubResource("TileSet_52xdm")
 rendering_quadrant_size = 128
-format = 2
-layer_0/tile_data = PackedInt32Array(0, 327680, 5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(64, 81)
 shape = SubResource("RectangleShape2D_52xdm")
+
+[node name="sfx_death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_g6mfd")
+volume_db = 16.0
 
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

@@ -1,10 +1,10 @@
 extends Label
 
 func _physics_process(_delta):
-	self.text="Rank: " + str(global.rank1)
-	if global.rankTutorialInt<3:
+	
+	if global.rankTutorialInt<4:
 		self.text="Locked"
-	elif global.rank1Int<1 and global.rankTutorialInt>3:
+	elif global.rank1Int==0 and global.rankTutorialInt>3:
 		self.text="Unattempted"
-	elif global.rank1Int>0:
+	else:
 		self.text="Rank: " + str(global.rank1)

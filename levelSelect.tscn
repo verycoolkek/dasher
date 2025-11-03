@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://p6kqj2oewdre"]
+[gd_scene load_steps=15 format=4 uid="uid://p6kqj2oewdre"]
 
 [ext_resource type="Script" uid="uid://iqcmjj320duy" path="res://levelSelectButton.gd" id="1_h6thq"]
 [ext_resource type="Script" uid="uid://cfbyo047gt0g2" path="res://tutorial_rank_label.gd" id="2_5qpaw"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://7wxpa585q2r1" path="res://scrollingBG.png" id="4_d0tn1"]
 [ext_resource type="Script" uid="uid://dwth21pr7yqkp" path="res://level_2_rank_label.gd" id="4_hcwwl"]
 [ext_resource type="Script" uid="uid://dp8g27e0ley0g" path="res://level_3_rank_label.gd" id="5_dd5e4"]
+[ext_resource type="AudioStream" uid="uid://bd7rggce8qf50" path="res://titleScreen-menu.mp3" id="9_2pbo1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eba6h"]
 texture = ExtResource("2_f36ha")
@@ -176,6 +177,10 @@ offset_bottom = 153.0
 text = "C rank or higher needed to unlock the next level.
 Press escape to go to the level select"
 label_settings = SubResource("LabelSettings_d0tn1")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_2pbo1")
+volume_db = 12.0
 
 [connection signal="pressed" from="Camera2D/TutorialButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Camera2D/Level1Button" to="." method="_on_level_1_button_pressed"]

@@ -12,6 +12,13 @@ var facingLeft: bool = true
 var facingRight: bool = false
 var jumping: bool = false
 @onready var animatedSprite2D=$AnimatedSprite2D
+@onready var sfx_dash: AudioStreamPlayer2D = $sfx_dash
+@onready var sfx_jump: AudioStreamPlayer2D = $sfx_jump
+@onready var sound: AudioStreamPlayer2D = $sound
+
+func _ready():
+	sound.play()
+
 func _physics_process(_delta):
 	if Input.is_action_just_pressed("exit"):
 		get_tree().change_scene_to_file("res://levelSelect.tscn")
@@ -59,6 +66,8 @@ func _physics_process(_delta):
 		facingRight=true
 	
 	if global.playerMovement==true:
+		if Input.is_action_just_pressed("jump") and doubleJump==true and not is_on_floor():
+			sfx_jump.play()
 		
 		playerDisabledRecieved=false
 		if not is_on_floor():
@@ -91,6 +100,7 @@ func _physics_process(_delta):
 			wallJump=true
 		if Input.is_action_just_pressed("dash") and isReady==true:
 			dashing=true
+			sfx_dash.play()
 			$Timer2.connect("timeout", Callable(self, "dashDuration"))
 			$Timer2.start()
 			speed=2000

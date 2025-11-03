@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://cinfctxbf0jol"]
+[gd_scene load_steps=21 format=4 uid="uid://cinfctxbf0jol"]
 
 [ext_resource type="Script" uid="uid://deni8hnr1sar3" path="res://level_2.gd" id="1_xdadj"]
 [ext_resource type="PackedScene" uid="uid://bdyhe7aogjr6i" path="res://player.tscn" id="2_1y8me"]
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://60beu2mwdslt" path="res://finishRankTest.tscn" id="10_15wb7"]
 [ext_resource type="Script" uid="uid://dgtjfib4yhq3f" path="res://button.gd" id="11_eoq84"]
 [ext_resource type="Texture2D" uid="uid://7wxpa585q2r1" path="res://scrollingBG.png" id="13_xbcdb"]
+[ext_resource type="PackedScene" uid="uid://dpb7myfnvyacc" path="res://void.tscn" id="14_s77qv"]
+[ext_resource type="AudioStream" uid="uid://dde4heu62f7pk" path="res://levelSong.mp3" id="15_5hnhx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7j8ne"]
 font_size = 32
@@ -221,5 +223,13 @@ motion_mirroring = Vector2(3064, 3064)
 position = Vector2(1660, 1604)
 scale = Vector2(5.31944, 5.31944)
 texture = ExtResource("13_xbcdb")
+
+[node name="resetBrick" parent="." instance=ExtResource("14_s77qv")]
+position = Vector2(-995, 685)
+scale = Vector2(17.476, 1.54192)
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_5hnhx")
+volume_db = 12.0
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

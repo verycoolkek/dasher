@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://4rpp4kr558fp"]
+[gd_scene load_steps=27 format=4 uid="uid://4rpp4kr558fp"]
 
 [ext_resource type="Script" uid="uid://enknrc1kkwoe" path="res://1_1.gd" id="1_6jq7k"]
 [ext_resource type="PackedScene" uid="uid://bdyhe7aogjr6i" path="res://player.tscn" id="1_7ydrx"]
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://60beu2mwdslt" path="res://finishRankTest.tscn" id="9_nd6h7"]
 [ext_resource type="Script" uid="uid://dgtjfib4yhq3f" path="res://button.gd" id="10_e1ofm"]
 [ext_resource type="Texture2D" uid="uid://7wxpa585q2r1" path="res://scrollingBG.png" id="12_dh231"]
+[ext_resource type="PackedScene" uid="uid://dpb7myfnvyacc" path="res://void.tscn" id="13_rv7n1"]
+[ext_resource type="AudioStream" uid="uid://dde4heu62f7pk" path="res://levelSong.mp3" id="14_8cyb8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dh231"]
 font_size = 32
@@ -280,6 +282,7 @@ text = "0"
 label_settings = SubResource("LabelSettings_m71sp")
 
 [node name="StaticBody2D" parent="." instance=ExtResource("3_mphkv")]
+visible = false
 position = Vector2(7296, 514)
 
 [node name="Button" type="Button" parent="."]
@@ -312,5 +315,20 @@ offset_right = 1501.0
 offset_bottom = 317.0
 text = "Press [R] to restart if you fall"
 label_settings = SubResource("LabelSettings_0tnaj")
+
+[node name="resetBrick" parent="." instance=ExtResource("13_rv7n1")]
+position = Vector2(-9040, 1256)
+scale = Vector2(27.2, 1)
+
+[node name="resetBrick2" parent="." instance=ExtResource("13_rv7n1")]
+position = Vector2(8344, 1624)
+scale = Vector2(8.84, 1)
+
+[node name="StaticBody2D2" parent="." instance=ExtResource("3_mphkv")]
+position = Vector2(7296, 512)
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_8cyb8")
+volume_db = 12.0
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

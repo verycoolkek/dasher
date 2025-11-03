@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://bsns56lgbgrey"]
+[gd_scene load_steps=20 format=4 uid="uid://bsns56lgbgrey"]
 
 [ext_resource type="Texture2D" uid="uid://cf5hi1hg57dld" path="res://ASSESSMENTTILESHEETPISKELSAVE2.png" id="1_hbghi"]
 [ext_resource type="Script" uid="uid://djneqd01381h7" path="res://camera_2d.gd" id="1_hn12h"]
@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://bdtctxhdxfv4b" path="res://Level1buttonrestart.gd" id="10_gyffv"]
 [ext_resource type="PackedScene" uid="uid://60beu2mwdslt" path="res://finishRankTest.tscn" id="11_1pe0h"]
 [ext_resource type="Texture2D" uid="uid://7wxpa585q2r1" path="res://scrollingBG.png" id="13_sof0w"]
+[ext_resource type="PackedScene" uid="uid://dpb7myfnvyacc" path="res://void.tscn" id="14_ggavl"]
+[ext_resource type="AudioStream" uid="uid://dde4heu62f7pk" path="res://levelSong.mp3" id="15_ubhxj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ihfcg"]
 texture = ExtResource("1_hbghi")
@@ -3117,5 +3119,13 @@ motion_mirroring = Vector2(3064, 3064)
 position = Vector2(1660, 1604)
 scale = Vector2(5.31944, 5.31944)
 texture = ExtResource("13_sof0w")
+
+[node name="resetBrick" parent="." instance=ExtResource("14_ggavl")]
+position = Vector2(2280, 997)
+scale = Vector2(13.2626, -1.34426)
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_ubhxj")
+volume_db = 12.0
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=4 uid="uid://50l7laomgl5t"]
+[gd_scene load_steps=12 format=4 uid="uid://50l7laomgl5t"]
 
 [ext_resource type="Script" uid="uid://dmi1k4uuxues2" path="res://mainMenuScript.gd" id="1_wut1r"]
 [ext_resource type="Texture2D" uid="uid://cf5hi1hg57dld" path="res://ASSESSMENTTILESHEETPISKELSAVE2.png" id="2_83s16"]
 [ext_resource type="Script" uid="uid://bn4k021gnlkbl" path="res://mouseFollowCamera.gd" id="2_w7d22"]
 [ext_resource type="Texture2D" uid="uid://7wxpa585q2r1" path="res://scrollingBG.png" id="4_wc2lj"]
+[ext_resource type="AudioStream" uid="uid://bd7rggce8qf50" path="res://titleScreen-menu.mp3" id="5_wked4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w7d22"]
 texture = ExtResource("2_83s16")
@@ -127,5 +128,9 @@ offset_right = 55.0
 offset_bottom = -75.0
 text = "Dasher!"
 label_settings = SubResource("LabelSettings_wc2lj")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_wked4")
+volume_db = 24.0
 
 [connection signal="pressed" from="Camera2D/Button" to="." method="_on_button_pressed"]

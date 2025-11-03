@@ -5,6 +5,10 @@ var timeTaken=0.0
 var timeChange: bool=true
 var setup: bool=false
 var rounded
+@onready var sound: AudioStreamPlayer2D = $sound
+
+func _ready():
+	sound.play()
 
 func _start(_delta):
 	pass

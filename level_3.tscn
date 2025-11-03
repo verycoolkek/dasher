@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://ds458roiux26p"]
+[gd_scene load_steps=21 format=4 uid="uid://ds458roiux26p"]
 
 [ext_resource type="PackedScene" uid="uid://bdyhe7aogjr6i" path="res://player.tscn" id="1_ayd5w"]
 [ext_resource type="Script" uid="uid://c1cubun51klmf" path="res://level_3.gd" id="1_j8bo8"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://dgtjfib4yhq3f" path="res://button.gd" id="10_b60u5"]
 [ext_resource type="Script" uid="uid://b6vl5rc7jflre" path="res://label.gd" id="11_kmy7e"]
 [ext_resource type="PackedScene" uid="uid://bckckslndrax1" path="res://glassWallTest.tscn" id="12_833wy"]
+[ext_resource type="AudioStream" uid="uid://dde4heu62f7pk" path="res://levelSong.mp3" id="15_g0tlw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6p2dc"]
 texture = ExtResource("3_1jdk1")
@@ -230,6 +231,7 @@ position = Vector2(2304, 128)
 position = Vector2(2432, 128)
 
 [node name="CPUParticles2D" parent="." instance=ExtResource("6_7ds5r")]
+visible = false
 position = Vector2(2898.36, -961.445)
 texture = ExtResource("8_ghrvs")
 
@@ -283,5 +285,9 @@ offset_right = 40.0
 offset_bottom = 83.0
 label_settings = SubResource("LabelSettings_keufu")
 script = ExtResource("11_kmy7e")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("15_g0tlw")
+volume_db = 18.0
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
